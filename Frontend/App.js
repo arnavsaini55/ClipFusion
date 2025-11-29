@@ -1,30 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import Headers from './Components/Headers/Headers';
-import Button from './Components/Button/Button';
-import { TouchableOpacity } from 'react-native'
+import { View, Text } from "react-native";
+import { VideoView, useVideoPlayer } from "expo-video";
 
-export default function App() {
+export default function Showcase() {
+  const player = useVideoPlayer(
+    require("../Frontend/assets/Base video/A-roll.mp4"),
+    (player) => {
+      player.loop = false; // autoplay options
+    }
+  );
+
   return (
-    <View style={styles.container}>
-      <Headers 
-        titles="ClipFusionApp"
-        colors="purple"
-        type="primary" 
-      />
+    <View style={{ width: "100%", marginTop: 20 }}>
+      <Text style={{ color: "#fff", marginBottom: 10, fontSize: 16 }}>
+        Showcase Video:
+      </Text>
 
-      <Text>Welcome to ClipFusion! Your video editing companion.</Text>
-      <StatusBar style="auto" />
-      <Button title = "things getting started" colors="purple" onPress={() => alert('Button pressed')} />
+      <VideoView
+        player={player} 
+        style={{ width: "100%", height: 300 }}
+        fullscreenOptions={{
+          enabled: true,
+        }}
+        contentFit="contain"
+        allowsPictureInPicture
+      />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
